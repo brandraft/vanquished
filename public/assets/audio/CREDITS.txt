@@ -1,0 +1,8 @@
+Music composed for this game. The players are assembled from these recordings:
+
+Choir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0,
+https://doi.org/10.5281/zenodo.1442513, prepared as "epic-choir" by thepok.
+https://creativecommons.org/licenses/by/4.0/  Changed: cut, retuned, layered, mixed.
+
+Orchestra samples from Sonatina Symphonic Orchestra (Mattias Westlund), CC Sampling Plus 1.0.
+https://creativecommons.org/licenses/sampling+/1.0/

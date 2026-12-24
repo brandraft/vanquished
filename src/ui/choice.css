@@ -1,0 +1,173 @@
+.graves, .trail-note { opacity:0; visibility:hidden; transition:opacity .24s,visibility 0s .24s; }
+.graves.on,.trail-note.on { opacity:1; visibility:visible; transition:opacity .38s; }
+.graves {
+  inset:0; --paper:#fbefd1; --lit:#e9cc87;
+  background:linear-gradient(90deg,transparent 46%,#0c090617 52%,#0b0907b8 64%,#080705d4 100%),
+    linear-gradient(#070608a8,transparent 24%, transparent 65%,#090805a8 88%,#080706de);
+  font-weight:600; font-size:clamp(17px,min(2.03cqw,3.05cqh),2.65cqw);
+  text-shadow:0 .08em .22em black;
+}
+.graves.on { pointer-events:auto; touch-action:none; }
+.graves button,.trail-note.at-fire {
+  background:none; font:inherit; color:inherit; font-variant-numeric:lining-nums; cursor:pointer;
+  padding:0; border:0; text-shadow:inherit; touch-action:none; min-height:44px; min-width:44px;
+}
+.graves-head { position:absolute; left:31%; top:calc(var(--st) + 3cqh); transform:translateX(-50%); white-space:nowrap; font-size:1.18em; text-transform:uppercase; letter-spacing:.19em; color:var(--paper); text-align:center; }
+.graves-row { position:absolute; left:max(2.5%,var(--sl)); right:40.5%; top:20%; bottom:calc(10.4cqh + var(--sb) * .65); display:flex; }
+.graves-row button { width:33.333%; display:flex; align-items:end; justify-content:center; color:#c8bda8; font-size:1.05em; white-space:nowrap; }
+
+.graves-row [aria-pressed=true] span::after {
+  content:''; width:.38em; height:.45em; position:absolute; bottom:0; left:calc(50% - .19em);
+  background:#f2cc85; clip-path:polygon(48% 0,100% 50%,50% 100%,0 52%);
+}
+.graves-row [aria-pressed=true] { color:#ffe198; font-weight:600; text-shadow:0 1px 5px #000,0 0 14px #e3b35480; }
+.graves section { position:absolute; left:61%; right:max(4.5%,var(--sr)); top:calc(50% + (var(--st) - var(--sb)) / 2); transform:translateY(-50%); }
+.turn-page,.take-row { display:flex; align-items:center; justify-content:space-between; }
+.turn-page { letter-spacing:.12em; color:var(--lit); }
+.turn-page button { display:grid; place-items:center; width:3em; height:2.3em; }
+.turn-page button svg { width:1.8em; stroke:currentColor; stroke-width:1.7; fill:none; }
+.turn-page [data-cmd=right] svg { transform:scaleX(-1); }
+.engraving { text-align:center; text-wrap:balance; }
+.graves h2 { font-weight:500; font-size:1.75em; line-height:1.02; min-height:2.04em; display:grid; align-items:center; color:var(--paper); }
+.measures { display:grid; grid-template-columns:1fr 1fr; margin:.5em 0; }
+.measures div { display:flex; justify-content:space-between; align-items:center; text-transform:capitalize; }
+.measures i { display:flex; }
+.measures b { width:.31em; height:.88em; clip-path:polygon(21% 4%,96% 0,84% 92%,0 100%); transform:skew(-8deg); background:#83745570; }
+.measures .lit { background:#d9bf86; }
+.measures .gain { background:#fff4ce; }
+.measures .loss { background:#a1654c; clip-path:polygon(12% 48%,90% 44%,84% 92%,0 100%); }
+.graves .tactic { min-height:2.44em; }
+.take-row { margin-top:1em; }
+.take-row button { display:flex; justify-content:center; align-items:center; gap:.45em; min-height:max(44px,2.55em); width:36%; }
+.take-row [data-cmd=ok] { position:relative; width:61%; color:#ffe0a2; letter-spacing:.04em; font-size:1.14em; text-shadow:0 0 .64em #ffb64f69,0 1px 3px #000; }
+.take-row [data-cmd=ok] svg[aria-hidden=true] { position:absolute; width:76%; left:12%; bottom:.14em; fill:#e9c27d; transition:filter .16s,transform .16s; }
+.take-row [data-cmd=ok]:is(:focus,:hover,:active) svg[aria-hidden=true] { filter:drop-shadow(0 0 4px #ffb445) brightness(1.55); transform:scaleX(1.13); }
+.take-row [data-cmd=back] { color:#d5c7aa; }
+.graves button:active { color:white; filter:brightness(1.5); }
+@media (hover:hover) { .graves button:hover { color:white; filter:brightness(1.36); } }
+.trail-note { left:50%; transform:translateX(-50%); bottom:calc(9cqh + var(--sb)); width:max-content; max-width:66cqw; text-align:center; font-size:max(17px,var(--body)); color:#f3e6c7; text-wrap:balance; padding:.35em 2em; text-shadow:0 1px 4px #000; background:linear-gradient(90deg,transparent,#080704bd 18% 82%,transparent); }
+.trail-note.at-fire { bottom:calc(5cqh + var(--sb)); pointer-events:auto; background:#12100cd9; padding-inline:1.2em; border-block:1px solid #c5a362; }
+.quiet .hud,.quiet .touch,.quiet .stick,.quiet .prompt { display:none; }
+.graves:not(.on) { transition:none; }
+.uk .area .txt { text-shadow:0 1px 3px #000,0 0 .32em #100a03,0 0 .5em #0d0905; }
+.uk.unarmed .tb:not(.t-menu):not(.t-interact),.uk.unarmed .hud,.uk.no-parry .t-parry { display:none; }
+.uk .tb { min-width:44px; min-height:44px; }
+.uk .prompt[data-act],.uk .skip[data-act] { min-height:44px; }
+.uk .tb .ring .bg { fill:rgba(8,7,6,.52); }
+.uk .tb .ring .t { stroke:#ede2c860; }
+.uk .tb .sign { opacity:1; }
+.uk .tb.t-lock::after,.uk .tb.t-flask::after,.uk .tb.t-dodge::after {
+  position:absolute; font:600 max(14px,calc(15 * var(--k)))/1 'Garamond UK',serif; right:50%; transform:translateX(50%); pointer-events:none; white-space:nowrap; text-shadow:0 1px 2px #000,0 0 4px #000; color:#fff0d4; top:-.88em;
+}
+.uk .tb.t-lock::after { content:attr(aria-label); }
+.uk .t-lock[aria-pressed=true] .ring .bg { fill:#614420db; stroke:#ffdf93; stroke-width:1.75; }
+.uk .t-lock[aria-pressed=true] .sign { stroke:#ffe6a7; }
+.uk .t-lock[aria-pressed=true] .sign .f { fill:#ffe6a7; }
+.uk .tb.t-flask::after { content:'Drink'; }
+.uk .tb.t-dodge::after { content:'Dodge'; top:95%; }
+.uk.far .tb.t-dodge::after { content:'Dodge · hold to sprint'; }
+.uk .lock { inset:0; will-change:auto; }
+.uk .bar canvas,.uk .lock canvas { width:100%; height:100%; display:block; }
+.graves .turn-page span { font-weight:600; }
+.graves .turn-page span .gl { height:1.25em; vertical-align:-.33em; }
+.graves-row button span { position:relative; padding-bottom:.52em; text-shadow:0 1px 3px #000,0 1px 7px #000; }
+.uk .touch .t-interact { display:none; }
+.uk[data-device=touch] .prompt { left:48%; bottom:calc(5cqh + var(--sb)); padding:.14em 1.1em; font-size:max(17px,var(--body)); background:#110d09cb; border-block:1px solid #bba374ab; color:#fff1d2; }
+.uk[data-device=touch] .at-fire { bottom:calc(23cqh + var(--sb)); }
+.uk .trail-note.practice { top:calc(11cqh + var(--st)); bottom:auto; }
+@container game (max-height:510px) {
+ .graves { font-size:clamp(16px,4.62cqh,19px); }
+ .take-row { margin-top:.45em; }
+ .graves .measures { margin-bottom:.32em; }
+ .graves h2 { font-size:1.64em; }
+ .graves-row button { font-size:1em; }
+}
+.uk.far .t-lock { display:none; }
+.uk.far .tb:not(.t-menu) .ring .bg { fill:#100d0aab; }
+.uk .tb.t-light .ring .bg { stroke:#e8d4ad; fill:#18120ca8; }
+.uk .tb.t-dodge { --y:55; }
+.uk .tb.t-heavy { --y:129; }
+.uk .tb.t-parry { --y:199; }
+.uk .tb.t-flask { --y:57; }
+
+.uk .tb.t-menu { --s:46; }
+
+.uk.trial .t-flask { display:none; }
+.uk .t-light::after { content:'Strike'; position:absolute; bottom:3%; left:0; right:0; text-align:center; font-weight:600; color:#ffe3a5; font-size:max(16px,calc(17 * var(--k))); text-shadow:0 1px 4px black; }
+.uk.trial .t-light .ring .bg { stroke:#ffe5a7; fill:#472615a6; stroke-width:1.35; }
+.uk.named .t-light .sign { top:6%; }
+.uk .prompt.on { font-weight:600; }
+.uk[data-device=touch] .prompt.on { background:linear-gradient(90deg,#130e0899,#0b0907e0,#130e0899); border-color:#a59166; }
+@container game (max-height:510px) and (min-width:740px) {
+  .graves { font-size:clamp(17px,4.85cqh,20px); }
+  .graves .tactic { line-height:1.16; min-height:2.32em; }
+  .graves .measures { margin-bottom:.63em; }
+  .graves .take-row { margin-top:.8em; }
+}
+.graves-head small { display:flex; align-items:center; justify-content:center; gap:.6em; font-size:.76em; text-transform:none; color:#dfd1b2; letter-spacing:.025em; }
+.uk .tb:is(.t-block,.t-heavy,.t-parry)::after {
+  position:absolute; font:600 max(15px,calc(15 * var(--k)))/1 'Garamond UK',serif; right:50%; transform:translateX(50%); pointer-events:none; white-space:nowrap; text-shadow:0 1px 2px #000,0 0 4px #000; color:#fff0d4; top:96%; display:block;
+}
+.uk .tb.t-heavy::after { content:'Heavy'; }
+.uk .tb.t-block::after { content:'Block'; }
+.uk.trial .tb.t-dodge::after { content:'Dodge'; }
+.uk .tb.t-parry::after { content:'Parry'; }
+.uk.named .tb.t-block { --y:170; }
+.uk.named .tb.t-heavy { --y:136; }
+.uk.named .tb.t-parry { --y:217; }
+.graves .tactic { display:grid; align-content:center; color:#fff0c8; line-height:1.16; }
+.graves .measures { font-size:.96em; margin-top:1.25em; padding-block:.24em .38em; gap:.36em 1.85em; }
+.graves .measures i { margin-left:auto; gap:.16em; }
+.graves .tactic { font-size:1.12em; margin:.55em auto 0; max-width:15em; }
+.graves p.past { text-align:center; color:#cabb9f; font-weight:500; font-style:italic; width:62%; bottom:calc(2.2cqh + var(--sb) * .72); font-size:.97em; position:absolute; pointer-events:none; }
+@container game (max-height:510px) {
+ .graves .measures { gap:.32em 1.6em; }
+ .graves .tactic { font-size:1.09em; }
+}
+@container game (max-width:740px) {
+ .graves .measures { font-size:.91em; }
+ .graves .measures i { gap:.13em; }
+}
+.graves .measures div { color:#dbd0ba; }
+.uk.trial .trail-note { color:#ffe8b4; font-weight:600; font-size:max(20px,var(--body)); }
+.uk.trial .prompt.on { opacity:.78; }
+/* Landscape Safari can keep both its tab strip and toolbar on screen. */
+@container game (max-height:340px) {
+  .graves { font-size:16px; }
+  .graves section { left:60%; right:max(4.5%,calc(var(--sr) + 4px)); }
+  .graves h2 { font-size:1.42em; }
+  .graves .tactic { font-size:1.05em; min-height:2.25em; margin-top:.21em; }
+  .graves .measures { margin:.54em 0 .14em; gap:.23em 1.5em; padding:0; }
+  .graves .take-row { margin-top:.12em; }
+  .graves-row { bottom:calc(10cqh + var(--sb)); right:41%; }
+  .graves p.past { bottom:calc(1.7cqh + var(--sb)); }
+  .uk.trial .trail-note.practice { top:calc(5cqh + var(--st)); font-size:18px; }
+  .uk .tb.t-lock { --x:78; --y:235; }
+  .uk .tb.t-lock::after { right:62%; }
+  .uk .tb.t-menu { right:calc(10px + var(--sr)); top:calc(6px + var(--st)); }
+}
+
+/* Keep the action names and their hit positions steady through the first duel. */
+.uk .tb::after {
+  transition:opacity .7s;
+  /* a dark breath around the letters. No plate: this is not a caption. */
+  text-shadow:0 0 .09em #0f0b07,0 0 .16em #0f0b07,0 0 .24em #0f0b07,0 0 .34em #0f0b07,0 0 .6em #0f0b07e6,0 0 1em #0f0b07b3;
+  pointer-events:none;
+}
+.uk .t-light::after { left:50%; right:auto; width:max-content; transform:translateX(-50%); line-height:1; bottom:7%; }
+.uk:not(.named) .tb:not(.t-lock)::after { opacity:0; }
+.uk.won .tb:not(.t-menu):not(.t-interact) { display:none; }
+/* Leave the hit areas in place for holds. Nothing responds visually until
+   control passes to the player, including a stick already in motion. */
+.uk.waiting .hud,.uk.waiting .boss,.uk.waiting .lock,
+.uk.waiting .touch,.uk.waiting .stick,.uk.waiting .stick.on { opacity:0; transition:none; }
+.uk.touching:not(.waiting) .touch,.uk.touching:not(.waiting) .stick { transition-duration:.14s; }
+.uk.touching:not(.waiting) .tb.down .ring .bg { fill:#65431fe6; stroke:#ffdf93; stroke-width:1.6; }
+.uk .boss.on { transition-duration:.25s; }
+
+/* His guard is open: the mark on him opens too, and on glass the Strike button says so. */
+/* beside his chest, where the player is already looking */
+.uk.opening .prompt.on,.uk[data-device=touch].opening .prompt.on { left:var(--lx,50%); top:var(--ly,40%); bottom:auto; translate:calc(var(--u)*3.4) -50%; padding:.1em .2em; background:none; border:0; font-size:max(20px,calc(var(--u)*3.2)); font-weight:600; transition:opacity .08s; text-shadow:0 0 .3em #000,0 0 .7em #000; pointer-events:none; }
+.uk.opening .tb.t-light { filter:drop-shadow(0 0 10px #ffc05a) brightness(1.35); }
+.uk.opening .prompt.on { color:#ffd98a; }
+.trail-note:not(.on) { transition-duration:.05s; } /* gone before the prompt beside it moves */

@@ -1,0 +1,12 @@
+import type { ClipBook, ClipDef } from '../../clip.ts';
+import { SNS } from './sns.ts';
+import { EVADE } from './evade.ts';
+import { STORY } from './story.ts';
+import { FIRE } from './fire.ts';
+import { ENDING } from './ending.ts';
+import { WITNESS } from './witness.ts';
+import { TB } from './tb.ts';
+import { GS } from './gs.ts';
+import { BLOWS } from './blows.ts';
+import { DEFENCE } from './defence.ts';
+export const PLAYER_CLIPS: ClipBook = { ...EVADE, ...STORY, ...FIRE, ...ENDING, ...WITNESS, ...TB, ...GS, ...DEFENCE, ...SNS, ...BLOWS, critical: s => BLOWS[s + '.critical'] ?? (STORY.critical as (s: string) => ClipDef)(s) };

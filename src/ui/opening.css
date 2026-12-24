@@ -1,0 +1,17 @@
+#opening {
+  position:absolute; inset:0; z-index:20; background:#100d0b; container:game / size;
+  opacity:1; transition:opacity .65s ease-in; overflow:hidden;
+}
+#opening > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 12%; }
+#opening .title, .arrived .title.on, .arrived .loading { transition:none; }
+#opening .prog { position:absolute; bottom:4%; left:50%; translate:-50% 0; width:min(30cqw,20em); margin:0; }
+#opening .prog b { transform:scaleX(0); }
+#opening.chosen .press { color:#ebd8af; }
+#opening.away { opacity:0; pointer-events:none; }
+#opening .press { animation:none; opacity:.93; }
+
+#opening > img { transform-origin: 50% 32%; }
+@media (prefers-reduced-motion: no-preference) {
+  #opening.chosen > img { animation: first-step 30s cubic-bezier(.25,.42,.52,1) forwards; }
+}
+@keyframes first-step { from { transform: scale(1); } to { transform: scale(1.115); } }
